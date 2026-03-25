@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>لشخص مميز ❤️</title>
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #111;
+  font-family: 'Arial', sans-serif;
+  overflow-x: hidden;
+  text-align: center;
+  color: white;
+}
+
+/* القلوب المتحركة من تحت */
+.heart {
+  position: fixed;
+  bottom: -50px;
+  color: red;
+  opacity: 0.8;
+  font-size: 1.5rem;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+  100% { transform: translateY(-1200px) rotate(360deg); opacity: 0; }
+}
+
+/* القصيدة */
+.poem {
+  margin-top: 50px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  display: none; /* تظهر بعد الباسورد */
+}
+
+.line {
+  font-size: 1.6rem;
+  margin: 20px 0;
+  opacity: 0;
+  transform: translateY(60px);
+  animation: rise 0.8s forwards;
+  background: linear-gradient(to right, #ffffff, #ff99cc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.line:nth-child(1) { animation-delay: 0.2s; }
+.line:nth-child(2) { animation-delay: 0.4s; }
+.line:nth-child(3) { animation-delay: 0.6s; }
+.line:nth-child(4) { animation-delay: 0.8s; }
+.line:nth-child(5) { animation-delay: 1s; }
+.line:nth-child(6) { animation-delay: 1.2s; }
+.line:nth-child(7) { animation-delay: 1.4s; }
+.line:nth-child(8) { animation-delay: 1.6s; }
+
+@keyframes rise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* كلمة بحبك تحت الأبـيات */
+.love {
+  font-size: 3rem;
+  margin-top: 30px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: riseLove 1s forwards;
+  animation-delay: 2s;
+  color: #ff4d6d;
+  font-weight: bold;
+}
+
+@keyframes riseLove {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* الباسورد */
+#passBox {
+  margin-top: 100px;
+}
+input {
+  padding: 10px;
+  font-size: 18px;
+}
+button {
+  padding: 10px;
+  font-size: 18px;
+}
+</style>
+</head>
+<body>
+
+<!-- إدخال الباسورد -->
+<div id="passBox">
+  <h2>ادخل الباسورد ❤️</h2>
+  <input type="password" id="pass" placeholder="الباسورد">
+  <button onclick="check()">دخول</button>
+</div>
+
+<!-- القلوب المتحركة من تحت -->
+<div class="heart" style="left:5%; font-size:2rem; animation-duration:7s;">❤️</div>
+<div class="heart" style="left:15%; font-size:1.5rem; animation-duration:6s;">❤️</div>
+<div class="heart" style="left:25%; font-size:2.5rem; animation-duration:8s;">❤️</div>
+<div class="heart" style="left:35%; font-size:1.8rem; animation-duration:6.5s;">❤️</div>
+<div class="heart" style="left:45%; font-size:2rem; animation-duration:7.5s;">❤️</div>
+<div class="heart" style="left:55%; font-size:1.5rem; animation-duration:6.8s;">❤️</div>
+<div class="heart" style="left:65%; font-size:2rem; animation-duration:7s;">❤️</div>
+<div class="heart" style="left:75%; font-size:1.8rem; animation-duration:6.5s;">❤️</div>
+<div class="heart" style="left:85%; font-size:2.2rem; animation-duration:7.2s;">❤️</div>
+<div class="heart" style="left:95%; font-size:1.6rem; animation-duration:6.5s;">❤️</div>
+
+<!-- الأبـيات -->
+<div class="poem" id="poem">
+  <div class="line">اخترتك لقلبي الطبيب، وللعمر الرفيق، وللحياة الحبيب،</div>
+  <div class="line">فبات الود طريقنا وللحب بيننا نصيب،</div>
+  <div class="line">وأصبحت أنت النبض وإن غاب عني أغيب،</div>
+  <div class="line">فكيف لا أحبك وأنت لروحي أقرب قريب،</div>
+  <div class="line">أحبك يا حبيبي، وكل لحظة بيننا تحمل لنا نصيب،</div>
+  <div class="line">وأنت للقلب الأقرب، مهما ابتعد الدهر لا تصبح عني غريب،</div>
+  <div class="line">وفراقك عن الروح صعب كأن الدنيا كلها بلا رقيب،</div>
+  <div class="line">وفي عينيك الأمان وكل شيء جميل قريب،</div>
+  <div class="love">بحبك ❤️</div>
+</div>
+
+<!-- تشغيل الأغنية صوت فقط -->
+<audio autoplay loop>
+  <source src="https://a.top4top.io/m_3736jh44x0.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function check() {
+  var p = document.getElementById("pass").value;
+  if(p == "27/3/2026") { // الباسورد الصحيح
+    document.getElementById("poem").style.display = "block";
+    document.getElementById("passBox").style.display = "none";
+  } else {
+    alert("الباسورد غلط 😢");
+  }
+}
+</script>
+
+</body>
+</html>
